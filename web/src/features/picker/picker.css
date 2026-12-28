@@ -1,0 +1,93 @@
+.pk-back { position: fixed; inset: 0; z-index: 350; display: flex; align-items: center; justify-content: center; pointer-events: auto; background: rgba(5, 5, 9, 0.45); }
+.pk { display: flex; width: min(1466px, 95vw); height: min(832px, 93vh); border: 1px solid var(--line2); border-radius: 14px; background: #0d0c12; overflow: hidden; outline: 0; }
+.pk h1, .pk h2, .pk h3, .pk p { margin: 0; }
+.pk-nav { flex: none; display: flex; flex-direction: column; gap: 4px; width: 226px; padding: 22px 14px 14px; background: #121118; border-right: 1px solid var(--line); overflow-y: auto; }
+.pk-nav h1 { padding: 0 10px 14px; font-size: 24px; font-weight: 600; }
+.pk-nav h2 { padding: 18px 10px 6px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.pk-nav button { display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: inherit; text-align: left; cursor: pointer; }
+.pk-nav button:hover { background: var(--row); color: var(--text); }
+.pk-nav button.on { background: var(--acs); color: var(--act); font-weight: 600; }
+.pk main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 20px 24px 22px; }
+.pk header { flex: none; display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.pk header > div { flex: 1; }
+.pk header h2 { font-size: 23px; font-weight: 600; }
+.pk header p, .pk-empty { color: var(--muted); margin-top: 4px; }
+.pk .btn { flex: none; }
+.pk .btn:disabled { opacity: 0.4; cursor: default; }
+.pk-ic { flex: none; width: 40px; height: 40px; border: 1px solid var(--line2); border-radius: 8px; background: none; color: var(--text); cursor: pointer; }
+.pk-ic:hover { background: var(--rowh); }
+.pk button:focus-visible, .pk input:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
+.pk-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 3px 10px 3px 3px; }
+.pk-scroll > h3 { margin: 20px 0 10px; font-size: 16px; font-weight: 600; }
+.pk-scroll > .btn { margin-top: 18px; }
+.pk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; align-content: start; }
+.pk-card { display: flex; flex-direction: column; padding: 0; border: 2px solid var(--line); border-radius: 11px; overflow: hidden; background: #14131a; color: var(--text); font: inherit; text-align: left; }
+button.pk-card { cursor: pointer; }
+button.pk-card:hover { border-color: var(--line2); }
+button.pk-card.on { border-color: var(--ac); }
+.pk-card:disabled { opacity: 0.4; cursor: default; }
+.pk-card > .scene { flex: none; height: 170px; padding: 8px; box-sizing: border-box; }
+.pk-card > span { display: flex; flex-direction: column; gap: 2px; padding: 11px 14px; }
+.pk-card small { color: var(--muted); font-size: 13px; }
+.pk-card > .pk-btns { padding: 0 12px 12px; }
+.pk-split { flex: 1; min-height: 0; display: flex; gap: 20px; }
+.pk-split > .pk-scroll { flex: 0 0 47%; }
+.pk-split > .scene { flex: 1; min-width: 0; height: auto; padding: 22px; box-sizing: border-box; border-radius: 11px; }
+.pk-group { min-width: 0; margin: 0 0 14px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 11px; background: #14131a; display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.pk-group legend { float: left; width: 100%; padding: 0; font-size: 16px; font-weight: 600; }
+.pk-group legend em { margin-left: 10px; color: var(--muted); font-size: 13px; font-style: normal; font-weight: 500; }
+.pk-group p { color: var(--muted); }
+.pk-group > .btn { align-self: flex-start; }
+.pk-group:disabled > :not(legend) { opacity: 0.45; pointer-events: none; }
+.pk-group:disabled * { pointer-events: none; }
+.pk-group > .scene { height: 180px; border-radius: 8px; }
+.pk-line { display: flex; align-items: center; flex-wrap: wrap; flex-direction: row; gap: 8px; min-height: 34px; }
+.pk-line > span:first-child { flex: 1; min-width: 104px; }
+.pk-slide { display: flex; align-items: center; gap: 14px; min-height: 30px; }
+.pk-slide span { flex: 0 0 150px; }
+.pk-slide output { flex: 0 0 48px; text-align: right; font: 500 13px "Geist Mono Variable", monospace; }
+.pk-slide input { flex: 1; min-width: 0; height: 24px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.pk-slide input::-webkit-slider-runnable-track { height: 5px; border-radius: 5px; background: linear-gradient(90deg, var(--ac) var(--p), var(--track) var(--p)); }
+.pk-slide input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6.5px; border-radius: 50%; background: #fff; }
+.pk-seg { display: flex; flex-wrap: wrap; gap: 3px; padding: 3px; border-radius: 9px; background: var(--row); }
+.pk-seg button, .pk-chips button, .pk-fonts button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 7px; background: none; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; }
+.pk-seg button:hover, .pk-chips button:hover, .pk-fonts button:hover { color: var(--text); background: var(--rowh); }
+.pk-seg button.on, .pk-chips button.on, .pk-fonts button.on { background: var(--ac); color: var(--on); font-weight: 600; }
+.pk-chips, .pk-fonts { display: flex; flex-wrap: wrap; gap: 7px; }
+.pk-chips button, .pk-fonts button { background: var(--row); }
+.pk-fonts button { font-size: 15px; }
+.pk-step { display: flex; align-items: center; gap: 4px; }
+.pk-step output { width: 176px; text-align: center; font-weight: 600; }
+.pk-step button { width: 34px; height: 34px; border: 0; border-radius: 7px; background: var(--row); color: var(--text); cursor: pointer; }
+.pk-step button:hover { background: var(--rowh); }
+.pk-step button:disabled { opacity: 0.35; cursor: default; }
+.pk-switch { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 36px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pk-switch small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+.pk-dot { width: 26px; height: 26px; padding: 0; border: 1px solid var(--line2); border-radius: 50%; cursor: pointer; }
+.pk-dot.on { box-shadow: 0 0 0 2px #14131a, 0 0 0 4px var(--text); }
+.pk-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; align-items: start; }
+.pk-two > .pk-group { margin: 0; }
+.pk-btns { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 9px; }
+.pk-input { flex: 1; min-width: 140px; }
+.pk-input input { height: 42px; }
+.pk-code { flex: 1; min-width: 140px; max-height: 84px; box-sizing: border-box; padding: 10px 13px; border: 1px dashed var(--line2); border-radius: 8px; overflow-y: auto; overflow-wrap: anywhere; font: 500 14px/20px "Geist Mono Variable", monospace; user-select: all; }
+.pk-rule { display: flex; align-items: center; gap: 9px; }
+.pk-rule > span { color: var(--muted); }
+.pk-rule .pk-line { margin-left: auto; }
+.pk-rule .pk-line > span:first-child { display: none; }
+.pk-layout { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.pk-layout > .pk-group { width: 100%; box-sizing: border-box; margin: 0; }
+.pk-screen { position: relative; flex: none; width: min(100%, 680px); aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: radial-gradient(120% 100% at 20% 0, #5d6f80 0, #3a4450 45%, #4b3f39 100%); }
+.pk-screen button { position: absolute; padding: 2px; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 6px; background: rgba(13, 12, 18, 0.78); color: #f4f4f6; font: inherit; font-size: 12px; cursor: grab; touch-action: none; }
+.pk-screen button.on { z-index: 1; border: 2px solid var(--ac); }
+.pk-publish { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+
+.fit { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.fit > div { flex: none; }
+.scene { width: 100%; height: 100%; overflow: hidden; background: radial-gradient(120% 100% at 20% 0, #5d6f80 0, #3a4450 45%, #4b3f39 100%); }
+.scene-in { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.scene * { pointer-events: none !important; }
+
+/* index.css hides every scrollbar; these lists are long, so show that they scroll. */
+.pk-scroll::-webkit-scrollbar, .pk-layout::-webkit-scrollbar, .gl-grid::-webkit-scrollbar { width: 8px; }
+.pk-scroll::-webkit-scrollbar-thumb, .pk-layout::-webkit-scrollbar-thumb, .gl-grid::-webkit-scrollbar-thumb { border-radius: 8px; background: var(--line2); }

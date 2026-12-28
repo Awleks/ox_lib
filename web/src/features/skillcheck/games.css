@@ -1,0 +1,40 @@
+.sk { display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.sk-g { width: 170px; height: 170px; overflow: visible; filter: var(--shadow); }
+.sk-g.sk-wide { width: 220px; height: 140px; }
+.sk-bg { fill: var(--panel); stroke: var(--line); stroke-width: 1; }
+.sk-tr { fill: none; stroke: var(--track); stroke-width: 12; }
+.sk-z { fill: none; stroke: var(--c); stroke-width: 12; }
+.sk-thick { stroke-width: 18; }
+.sk-thin { stroke-width: 10; }
+.sk-rnd { stroke-linecap: round; }
+.sk-z.ok { stroke: var(--ok); }
+.sk-m { fill: #fff; stroke: rgba(0, 0, 0, 0.5); stroke-width: 1; }
+.sk-hand { stroke: #fff; stroke-width: 5; stroke-linecap: round; }
+.sk-shr { fill: none; stroke: #fff; stroke-width: 4; }
+.sk-tick { stroke: var(--track); stroke-width: 3; }
+.sk-tick.on { stroke: var(--c); stroke-width: 4; }
+.sk-key { fill: var(--cf); stroke: var(--c); stroke-width: 2.5; }
+.sk-key-f { fill: var(--solid); stroke-width: 6; }
+.sk-t { fill: var(--text); font: 700 30px var(--font); }
+.sk-t.sm { font-size: 17px; }
+.sk-t.mu { fill: var(--muted); font-weight: 500; }
+.sk-t.ac { fill: var(--ct); }
+.sk-second { --c: var(--warn); --ct: var(--warnt); }
+.sk-tip { margin-top: 14px; padding: 5px 13px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line); font-size: calc(13px * var(--fs)); font-weight: 600; }
+.sk-bar { width: 330px; padding: 14px 24px; border-radius: 40px; background: var(--panel); border: 1px solid var(--line); filter: var(--shadow); }
+.sk-bar > div { position: relative; height: 14px; border-radius: 14px; background: var(--track); }
+.sk-bar i { position: absolute; top: 0; bottom: 0; border-radius: 14px; background: var(--c); }
+.sk-bar b { position: absolute; top: -11px; width: 36px; height: 36px; margin-left: -18px; border-radius: 50%; background: #fff; color: #0a090e; text-align: center; line-height: 36px; font-size: 16px; }
+.sk-lift { display: flex; align-items: center; gap: 14px; }
+.sk-lift > .hx { margin-left: 6px; font-size: 18px; }
+.sk-shaft { position: relative; width: 44px; height: 180px; border: 8px solid var(--panel); border-width: 12px 8px; border-radius: 12px; background: var(--raised); }
+.sk-shaft i { position: absolute; left: 0; right: 0; border: 2px solid var(--c); border-radius: 7px; background: var(--cf); }
+.sk-shaft b { position: absolute; left: 50%; width: 20px; height: 20px; margin: 0 0 -10px -10px; border-radius: 50%; background: #fff; }
+.sk-fill { position: relative; width: 14px; height: 180px; border-radius: 6px; background: var(--panel); overflow: hidden; }
+.sk-fill i { position: absolute; left: 3px; right: 3px; bottom: 3px; max-height: calc(100% - 6px); border-radius: 4px; background: var(--ok); }
+.sk-fall { position: relative; width: 200px; height: 190px; overflow: hidden; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+.sk-fall > i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.sk-line { position: absolute; left: 0; right: 0; background: linear-gradient(var(--c), var(--c)) 0 50% / 100% 3px no-repeat, var(--cs); }
+.sk-fall em { position: absolute; bottom: 3px; text-align: center; font-style: normal; font-size: 12px; color: var(--muted); }
+.sk-note { position: absolute; transform: translate(-50%, -50%); font-size: 14px; }
+.sk-note .hx { font-size: 14px; }

@@ -1,0 +1,17 @@
+import "@fontsource-variable/geist/index.css";
+import "@fontsource-variable/geist-mono/index.css";
+import "@fontsource-variable/outfit/index.css";
+import "@fontsource-variable/oxanium/index.css";
+import "@fontsource-variable/space-grotesk/index.css";
+import "@fontsource-variable/nunito/index.css";
+import "@fontsource-variable/jetbrains-mono/index.css";
+import "@fontsource-variable/sora/index.css";
+import "@fontsource-variable/archivo/index.css";
+import "@fontsource/barlow-condensed/500.css";
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/barlow-condensed/600-italic.css";
+import "@fontsource/chakra-petch/500.css";
+import "@fontsource/chakra-petch/600.css";
+import "@fontsource/saira-condensed/500.css";
+import "@fontsource/saira-condensed/600.css";
+import "@fontsource/share-tech-mono/400.css";

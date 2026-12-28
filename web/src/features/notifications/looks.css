@@ -1,0 +1,62 @@
+.nt { width: 320px; margin: 4px 0; }
+.nt-in { position: relative; display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 9px 14px; }
+.nt-top .nt-in { align-items: flex-start; }
+.nt-x { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.nt-t { font-weight: 600; }
+.nt-d { font-size: calc(13px * var(--fs)); color: var(--muted); }
+.nt-d.nt-only { color: inherit; }
+.nt-d img { max-width: 100%; }
+.nt-i { flex: none; width: 20px; text-align: center; color: var(--ct); }
+.nt-dot { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--c); color: var(--co); font-size: 10px; }
+.nt-dot-l { width: 27px; height: 27px; font-size: 13px; }
+.nt-soft { width: 30px; height: 30px; background: var(--cs); color: var(--ct); font-size: 13px; }
+.nt-line { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; }
+.nt-count { position: absolute; top: -7px; right: -7px; padding: 0 7px; border-radius: 20px; background: var(--c); color: var(--co); font: 600 12px/20px "Geist Mono Variable", monospace; }
+.nt-mini { width: 62px; flex: none; align-self: flex-start; margin-top: 4px; }
+.nt-side { position: absolute; top: 0; bottom: 0; left: 0; width: 4px; background: var(--track); }
+.nt-side b { position: absolute; inset: 0; background: var(--c); animation: ox-fill-y var(--dur) linear var(--it, 1) reverse both; }
+
+.nt-1 .nt-in { flex-wrap: nowrap; align-items: flex-start; }
+.nt-1 .nt-line { left: 33%; width: 34%; border-radius: 3px 3px 0 0; }
+.nt-3 .nt-in { padding-left: 20px; }
+.nt-3 { --rad: 0px; --clip: none; --rb: 1px; --rbg: transparent; }
+.nt-4 { --rad: 40px; --clip: none; --rb: 1px; --rbg: transparent; }
+.nt-4 .nt-in { padding: 6px 20px 6px 8px; min-height: 48px; }
+.nt-4 .nt-x { display: flex; flex-wrap: wrap; column-gap: 9px; align-items: baseline; }
+.nt-7 { --rad: 0px; --rb: 0px; --clip: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); }
+.nt-7 .nt-line { top: 0; bottom: auto; width: calc(100% - 14px); }
+.nt-chip { flex: none; width: 32px; height: 32px; padding: 1px; background: var(--c); clip-path: polygon(0 0, 76% 0, 100% 24%, 100% 100%, 24% 100%, 0 76%); }
+.nt-chip > span { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: linear-gradient(var(--cs), var(--cs)), var(--solid); clip-path: inherit; color: var(--ct); font-size: 13px; }
+.nt-8 .bg-main { background: linear-gradient(270deg, var(--panel) 45%, transparent); border: 0; }
+.nt-8 .bg-main::after { display: none; }
+.nt-8 .nt-x { text-align: right; padding-right: 8px; }
+.nt-8 .nt-t { font-size: calc(18px * var(--fs)); color: var(--ct); }
+.nt-8 .nt-d { color: inherit; }
+.nt-8 .nt-side { left: auto; right: 0; }
+.nt-9 { --rad: 0px; --clip: none; }
+.nt-apart { position: relative; display: flex; align-items: center; }
+.nt-apart .pnl { flex: 1; min-width: 0; }
+.nt-10 { gap: 8px; }
+.nt-10 .hx { color: var(--ct); }
+.nt-10 .nt-in { min-height: 50px; }
+.nt-10 .nt-line { left: 14px; width: calc(100% - 28px); height: 2px; bottom: 3px; }
+.nt-col { flex: 1; min-width: 0; }
+.nt-12 .mt { margin-top: 5px; }
+.nt-meta { flex: none; align-self: flex-start; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: calc(12px * var(--fs)); color: var(--muted); }
+.nt-meta b { padding: 0 8px; border-radius: 20px; background: var(--c); color: var(--co); line-height: 18px; }
+.nt-15 .nt-in { flex-wrap: wrap; padding-bottom: 14px; }
+.nt-15 .nt-x { flex-basis: 150px; }
+.nt-sec { align-self: flex-start; font: 500 12px "Geist Mono Variable", monospace; color: var(--ct); }
+.nt-btns { display: flex; gap: 8px; width: 100%; }
+.nt-btns .btn { min-height: 34px; padding: 6px 10px; }
+.nt-btns kbd { font: inherit; opacity: 0.7; }
+.nt-15 .nt-line { left: 10px; width: calc(100% - 20px); }
+.nt-16 { --rad: 10px; --clip: none; --rb: 1px; }
+.nt-round { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nt-round rect { width: calc(100% - 2px); height: calc(100% - 2px); fill: none; stroke: var(--c); stroke-width: 2.5; stroke-dasharray: 100; }
+
+/* Shrink when idle: messages fold to their icon in the second half of their time */
+.lv-idle .nt-fold .nt { animation: ox-fold var(--dur) both; }
+@keyframes ox-fold { 0%, 55% { width: 320px; } 70%, 100% { width: 58px; } }
+.lv-idle .nt-fold .nt-x, .lv-idle .nt-fold .nt-mini, .lv-idle .nt-fold .nt-meta, .lv-idle .nt-fold .nt-btns, .lv-idle .nt-fold .nt-sec { animation: ox-vanish var(--dur) both; white-space: nowrap; overflow: hidden; }
+@keyframes ox-vanish { 0%, 50% { opacity: 1; } 60%, 100% { opacity: 0; } }

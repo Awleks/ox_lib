@@ -1,0 +1,58 @@
+.pg { width: 350px; }
+.pg-in { position: relative; padding: 11px 16px 13px; }
+.pg-row .pg-in { display: flex; align-items: center; gap: 13px; }
+.pg-top { display: flex; align-items: center; gap: 12px; margin-bottom: 9px; }
+.pg-l { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-n { flex: none; min-width: 3.1em; text-align: right; color: var(--ct); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pg-h { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: calc(12px * var(--fs)); color: var(--muted); }
+.pg-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.pg-col .pg-l { flex: none; }
+.pg-col .mt { margin-top: 5px; }
+.pg-i { position: relative; color: var(--ct); }
+.pg-fade .bg-main { border: 0; background: linear-gradient(var(--panel), var(--panel)); -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.pg-fade .bg-main::after { display: none; }
+.pg-fade .pg-in { padding-left: 34px; padding-right: 34px; }
+.pg-dot { flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c); color: var(--co); }
+.pg-1 .pg-n { font-size: calc(19px * var(--fs)); }
+.pg-1 .mt { position: absolute; left: 65px; bottom: 0; width: 50%; border-radius: 4px 4px 0 0; }
+.pg-1 .pg-in { min-height: 60px; }
+.pg-3 .mt { height: 12px; }
+.pg-4 { --rad: 0px; --clip: none; --rb: 1px; --rbg: transparent; padding: 0 8px; }
+.pg-4 .bg, .pg-16 .bg { transform: skewX(-14deg); }
+.pg-4 .mt { height: 15px; }
+.pg-6 .pg-in > :not(.box-fill) { position: relative; }
+.pg-6 .pg-n { color: inherit; font-size: calc(17px * var(--fs)); }
+.pg-6 .pg-in { min-height: 50px; }
+.pg-7 { --rad: 0px; --clip: none; --rb: 1px; --rbg: transparent; }
+.pg-7 .mt { height: 18px; }
+.pg-9 { width: auto; min-width: 230px; max-width: 350px; --rad: 60px; --clip: none; --rb: 1px; --rbg: transparent; }
+.pg-9 .pg-in { padding: 10px 30px 10px 10px; }
+.pg-10 { width: auto; min-width: 270px; max-width: 380px; }
+.pg-10 .pg-l { font-size: calc(17px * var(--fs)); }
+.pg-10 .pg-in { padding: 5px 40px 5px 22px; }
+.pg-10 .hx, .pg-9 .rg { font-size: 15px; font-variant-numeric: tabular-nums; }
+.pg-11 { --rad: 40px; --clip: none; --rb: 1px; --rbg: transparent; }
+.pg-11 .pg-in { padding: 4px; }
+.pg-under, .pg-over { display: flex; align-items: center; gap: 12px; height: 32px; padding: 0 16px; border-radius: 32px; }
+.pg-under .pg-n, .pg-over .pg-n { color: inherit; }
+.pg-over { position: absolute; inset: 4px; background: var(--c); color: var(--co); }
+.pg-over.fill-up { animation-name: ox-fill-round; }
+@keyframes ox-fill-round { from { clip-path: inset(0 100% 0 0 round 32px); } to { clip-path: inset(0 0 0 0 round 32px); } }
+.pg-12 .pg-n { min-width: 2.6em; font-size: calc(32px * var(--fs)); font-weight: 700; line-height: 1.1; }
+.pg-steps { position: relative; display: flex; justify-content: space-between; align-items: center; height: 24px; }
+.pg-steps .mt { position: absolute; left: 10px; right: 10px; width: auto; height: 3px; }
+.pg-steps > i { position: relative; display: flex; align-items: center; justify-content: center; width: 21px; height: 21px; border-radius: 50%; border: 2px solid var(--muted); background: var(--solid); color: var(--co); font-size: 10px; }
+.pg-steps > i.on { border-color: var(--c); }
+.pg-steps > i.on:not(:empty) { background: var(--c); }
+.pg-14 { width: auto; min-width: 190px; max-width: 350px; }
+.pg-14 .pg-in { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pg-14 .pg-l { max-width: 100%; }
+.pg-half { padding-top: 24px; font-size: 18px; font-variant-numeric: tabular-nums; }
+.pg-mid { display: flex; justify-content: center; margin-bottom: 11px; }
+.pg-mid .pg-l { flex: 0 1 auto; }
+.pg-gem { position: absolute; left: calc(50% - 6px); bottom: 9px; width: 12px; height: 12px; background: var(--text); transform: rotate(45deg); }
+.pg-15 .pg-n { position: absolute; right: 34px; top: 12px; }
+.pg-16 { --rad: 0px; --clip: none; --rb: 1px; --rbg: transparent; --pl: var(--line2); padding: 0 12px; }
+.pg-16 .pg-in { padding-left: 34px; }
+.pg-16 .mt { height: 9px; border-radius: 0; }
+.pg-slab { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--c); transform: skewX(-14deg); }

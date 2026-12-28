@@ -1,0 +1,17 @@
+.al { width: 100%; }
+.al-in { padding: 22px 24px 20px; }
+.al-mid { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.al-t { font-size: calc(20px * var(--fs)); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.al-c { margin-top: 8px; color: var(--muted); max-height: 60vh; overflow-y: auto; overflow-wrap: anywhere; width: 100%; }
+.al-c a { color: var(--act); }
+.al-c table { width: 100%; border-collapse: collapse; }
+.al-c td, .al-c th { padding: 5px 8px; border: 1px solid var(--line); }
+.al-b { display: flex; gap: 10px; width: 100%; margin-top: 22px; }
+.al-1 .al-mid { padding: 40px 30px; background: radial-gradient(closest-side, var(--panel) 45%, transparent); }
+.al-1 .al-t { margin-top: 14px; font-size: calc(30px * var(--fs)); }
+.al-1 .al-t em { display: block; color: var(--act); font-style: inherit; }
+.al-1 .al-c { color: var(--text); }
+.al-1 .al-b { max-width: 320px; }
+.al-2 { margin-top: 40px; }
+.al-2 .al-top { position: absolute; left: calc(50% - 38px); top: -40px; z-index: 1; }
+.al-2 .al-in { padding-top: 48px; }
