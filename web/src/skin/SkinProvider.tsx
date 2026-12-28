@@ -8,6 +8,7 @@ import {
   clean, cleanServer, cornerVars, DEFAULT, Place, PlaceId, ServerTheme, STYLE_INFO, themeVars,
   ThemeConfig, withLocks,
 } from "./config";
+import { targetLook } from "../features/target";
 import { CALM, GameState, liveClasses, profileOf, withLive } from "./live";
 
 export interface SavedTheme {
@@ -35,6 +36,8 @@ interface SkinValue {
   server: ServerTheme;
   setServer: (s: ServerTheme) => Promise<boolean>;
   admin: boolean;
+  /** Our ox_target is on this server. */
+  hasTarget: boolean;
 }
 
 const Ctx = createContext<SkinValue | null>(null);
@@ -64,6 +67,9 @@ const SkinProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => 
     return raw ? cleanServer(raw) : null;
   });
   const [admin, setAdmin] = useState(browser);
+  const [hasTarget, setHasTarget] = useState(browser);
+  /** The saved theme has arrived. Before that the default would flash by. */
+  const [ready, setReady] = useState(false);
   const [groups, setGroups] = useState<string[]>([]);
   const [game, setGameState] = useState<GameState>(CALM);
   const [history, setHistory] = useState<ThemeConfig[]>([]);
@@ -85,7 +91,7 @@ const SkinProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => 
   const base = useMemo(() => withLocks(mine, server, groups), [mine, server, groups]);
   const cfg = useMemo(() => withLive(base, game), [base, game]);
 
-  useNuiEvent("loadTheme", (d: { player?: string; server?: string; admin?: boolean; groups?: string[] }) => {
+  useNuiEvent("loadTheme", (d: { player?: string; server?: string; admin?: boolean; target?: boolean; groups?: string[] }) => {
     const parse = (s?: string) => {
       try {
         return s ? JSON.parse(s) : null;
@@ -93,12 +99,16 @@ const SkinProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => 
         return null;
       }
     };
-    if (d.player !== undefined) setStored(readStored(parse(d.player)));
+    if (d.player !== undefined) {
+      setStored(readStored(parse(d.player)));
+      setReady(true);
+    }
     if (d.server !== undefined) {
       const raw = parse(d.server);
       setOwnServer(raw ? cleanServer(raw) : null);
     }
     if (d.admin !== undefined) setAdmin(d.admin);
+    if (d.target !== undefined) setHasTarget(d.target);
     if (Array.isArray(d.groups)) setGroups(d.groups);
   });
   const setGame = useCallback((g: Partial<GameState>) => setGameState((old) => ({ ...old, ...g })), []);
@@ -151,6 +161,12 @@ const SkinProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => 
     for (const [k, v] of Object.entries(vars)) document.documentElement.style.setProperty(k, v);
   }, [vars]);
 
+  // ox_target draws itself, so tell it how it looks each time that changes.
+  const target = useMemo(() => JSON.stringify(targetLook(cfg)), [cfg]);
+  useEffect(() => {
+    if (!browser && ready) fetchNui("themeTarget", JSON.parse(target));
+  }, [target, browser, ready]);
+
   const [glitch, setGlitch] = useState(false);
   useEffect(() => {
     if (!game.hits || !cfg.live.glitch) return;
@@ -164,7 +180,7 @@ const SkinProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => 
   return (
     <Ctx.Provider
       value={{
-        cfg, base, mine, game, setGame, setBase, history, server, setServer, admin,
+        cfg, base, mine, game, setGame, setBase, history, server, setServer, admin, hasTarget,
         saved: stored.saved,
         setSaved: (saved) => save({ ...stored, saved }),
       }}

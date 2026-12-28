@@ -6,14 +6,16 @@ import {
 } from "../../skin/config";
 import { CALM, GameState, liveClasses, withLive } from "../../skin/live";
 import { Btn } from "../../skin/kit";
-import { useSkin } from "../../skin/SkinProvider";
+import { Skin, useSkin } from "../../skin/SkinProvider";
 import { playSound } from "../../skin/sound";
 import { setClipboard } from "../../utils/setClipboard";
 import LibIcon from "../../components/LibIcon";
+import { PointerPreview, TargetPreview } from "../target";
+import { EYES, LISTS, POINTERS } from "../target/looks";
 import { Choice, Colour, Group, Slider, Switch } from "./controls";
-import { MenuCard, PART_KEYS, PART_TITLES, PartKey, Scene, valueName, valuesOf } from "./samples";
+import { MenuCard, PART_KEYS, PART_TITLES, PartKey, Fit, Scene, valueName, valuesOf } from "./samples";
 
-type Section = "colors" | "text" | "shape" | "motion" | "sound";
+type Section = "colors" | "text" | "shape" | "motion" | "sound" | "target";
 
 /** Changes one section of the player's theme. */
 const useEdit = () => {
@@ -276,6 +278,59 @@ export const LayoutPage: React.FC = () => {
 };
 
 /** What each effect does, and a game moment that shows it. */
+const Stepper: React.FC<{ label: string; names: Record<number, string>; value: number; onChange: (v: number) => void }> = ({ label, names, value, onChange }) => {
+  const n = Object.keys(names).length;
+  return (
+    <div className="pk-line">
+      <span>{label}</span>
+      <div className="pk-step">
+        <button type="button" aria-label={`Previous: ${label}`} onClick={() => onChange(((value + n - 2) % n) + 1)}><LibIcon icon="chevron-left" /></button>
+        <output>{names[value]}</output>
+        <button type="button" aria-label={`Next: ${label}`} onClick={() => onChange((value % n) + 1)}><LibIcon icon="chevron-right" /></button>
+      </div>
+    </div>
+  );
+};
+
+export const TargetPage: React.FC = () => {
+  const { base, server, edit } = useEdit();
+  const { locks } = server;
+  const t = base.target;
+  return (
+    <div className="pk-split">
+      <div className="pk-scroll">
+        <Group title="Colours and shape" locked={locks.style || locks.colors}>
+          <Switch
+            label="Follow my theme" note="Colours, font, corners and skew come from your theme. Off gives each list its own."
+            on={t.follow} onChange={(follow) => edit("target", { follow })}
+          />
+        </Group>
+        <Group title="List, eye and pointer" locked={locks.style}>
+          <div className="pk-lists">
+            {Object.entries(LISTS).map(([id, l]) => (
+              <button key={id} type="button" className={+id === t.list ? "on" : ""} aria-pressed={+id === t.list} aria-label={l.name} title={l.name} onClick={() => edit("target", { list: +id })}>
+                {/* Each in its own colour, so they are easy to tell apart. */}
+                <Skin cfg={{ ...base, target: { ...t, list: +id, follow: false } }} className="scene"><Fit w={390} h={150}><TargetPreview cfg={{ ...base, target: { ...t, list: +id, follow: false } }} /></Fit></Skin>
+              </button>
+            ))}
+          </div>
+          <Stepper label="Target list" names={LIST_NAMES} value={t.list} onChange={(list) => edit("target", { list })} />
+          <Stepper label="Eye" names={EYES} value={t.eye} onChange={(eye) => edit("target", { eye })} />
+          <Stepper label="Mouse pointer" names={POINTERS} value={t.pointer} onChange={(pointer) => edit("target", { pointer })} />
+        </Group>
+        <Group title="Keys">
+          <Switch label="Show number keys" note="Press 1 to 9 to pick a row without the mouse" on={t.keys} onChange={(keys) => edit("target", { keys })} />
+        </Group>
+      </div>
+      <Skin cfg={base} className="scene pk-target">
+        <Fit w={400} h={190} max={1.5}><TargetPreview cfg={base} /></Fit>
+        <PointerPreview cfg={base} />
+      </Skin>
+    </div>
+  );
+};
+const LIST_NAMES = Object.fromEntries(Object.entries(LISTS).map(([id, l]) => [id, l.name]));
+
 const EFFECT_INFO: Record<EffectId, [string, string, Partial<GameState>]> = {
   matchCar: ["Match my car", "Takes the paint colour of the car you drive", { vehicle: "car", carColor: "#FF4D2E" }],
   lean: ["Lean with speed", "Leans more the faster you drive", { vehicle: "car", speed: 170 }],

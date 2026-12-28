@@ -5,6 +5,7 @@
 [![Works with ESX, QBCore and Qbox](https://img.shields.io/badge/works_with-ESX_%7C_QBCore_%7C_Qbox-1F9D6B?style=for-the-badge&labelColor=0A090E)](#for-server-owners)
 [![9 styles](https://img.shields.io/badge/styles-9-B47CFF?style=for-the-badge&labelColor=0A090E)](#nine-styles)
 [![64 looks](https://img.shields.io/badge/looks-64-B47CFF?style=for-the-badge&labelColor=0A090E)](#64-looks)
+[![Matches ox_target](https://img.shields.io/badge/matches-ox__target-1F9D6B?style=for-the-badge&labelColor=0A090E)](#ox_target-in-the-same-theme)
 [![Licence LGPL-3.0](https://img.shields.io/badge/licence-LGPL--3.0-D98E04?style=for-the-badge&labelColor=0A090E)](LICENSE)
 
 A new look for every ox_lib menu, with a theme window where players make it their own. Your scripts keep working as they are: the same `lib.` functions, no code to change.
@@ -54,6 +55,16 @@ Type `/theme` in the game. Every player can use it, and their theme is saved for
 ![Theme codes](docs/images/share.jpg)
 
 There are also settings for colours, 13 fonts, text size, movement and sound, plus help for colour blind players and a "less movement" switch.
+
+## ox_target in the same theme
+
+![ox_lib and ox_target in the same theme](docs/images/ox-target.jpg)
+
+Add the [redesigned ox_target](https://github.com/Awleks/ox_target) and the eye follows your theme: the same colours, font, corners and skew. `/theme` then gets one more page, called "Target", with 16 lists, 12 eyes and 6 mouse pointers:
+
+![The Target page](docs/images/target-page.jpg)
+
+Without it, the page stays hidden and nothing else changes.
 
 ## For server owners
 

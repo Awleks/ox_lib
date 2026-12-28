@@ -5,7 +5,7 @@ import { clean, DEFAULT } from "../../skin/config";
 import { Btn } from "../../skin/kit";
 import { Skin, useSkin } from "../../skin/SkinProvider";
 import LibIcon from "../../components/LibIcon";
-import { ColourPage, LayoutPage, LivePage, MixPage, SavedPage, ServerPage, ShapePage, StylesPage } from "./pages";
+import { ColourPage, LayoutPage, LivePage, MixPage, SavedPage, ServerPage, ShapePage, StylesPage, TargetPage } from "./pages";
 import "./picker.css";
 
 const PAGES = [
@@ -14,13 +14,16 @@ const PAGES = [
   ["Shape", "draw-polygon", "Skew it, turn it, cut the corners.", ShapePage],
   ["Colours and text", "palette", "Colours, fonts, movement and sound.", ColourPage],
   ["Layout", "up-down-left-right", "Drag the parts to where you want them.", LayoutPage],
+  ["Target", "crosshairs", "The list, the eye and the mouse pointer you use to target things.", TargetPage],
   ["Live effects", "bolt", "Let the menus react to what happens in the game.", LivePage],
   ["Saved themes", "bookmark", "Keep your themes and take them to any server with a code.", SavedPage],
   ["Server theme", "server", "Pick the main theme for the whole server.", ServerPage],
 ] as const;
+const TARGET = 5;
+const SERVER = 8;
 
 const ThemePicker: React.FC = () => {
-  const { history, setBase, admin, cfg } = useSkin();
+  const { history, setBase, admin, hasTarget, cfg } = useSkin();
   const [open, setOpen] = useState(false);
   const [page, setPage] = useState(0);
   const box = useRef<HTMLDivElement>(null);
@@ -30,8 +33,8 @@ const ThemePicker: React.FC = () => {
     fetchNui("closeTheme");
   };
 
-  useNuiEvent("openTheme", () => {
-    setPage(0);
+  useNuiEvent("openTheme", (at: unknown) => {
+    setPage(at === "target" ? TARGET : 0);
     setOpen(true);
   });
   useNuiEvent("closeTheme", () => setOpen(false));
@@ -61,8 +64,8 @@ const ThemePicker: React.FC = () => {
       <div className="pk" role="dialog" aria-modal="true" aria-label="Theme picker" tabIndex={-1} ref={box}>
         <nav className="pk-nav">
           <h1>Themes</h1>
-          {[0, 1, 2, 3, 4, 5, 6].map(nav)}
-          {admin && <><h2>Only for admins</h2>{nav(7)}</>}
+          {[0, 1, 2, 3, 4, 5, 6, 7].filter((i) => i !== TARGET || hasTarget).map(nav)}
+          {admin && <><h2>Only for admins</h2>{nav(SERVER)}</>}
         </nav>
         <main>
           <header>

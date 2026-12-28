@@ -71,6 +71,15 @@ button.pk-card.on { border-color: var(--ac); }
 .pk-input { flex: 1; min-width: 140px; }
 .pk-input input { height: 42px; }
 .pk-code { flex: 1; min-width: 140px; max-height: 84px; box-sizing: border-box; padding: 10px 13px; border: 1px dashed var(--line2); border-radius: 8px; overflow-y: auto; overflow-wrap: anywhere; font: 500 14px/20px "Geist Mono Variable", monospace; user-select: all; }
+.pk-lists { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.pk-lists button { height: 68px; padding: 0; border: 2px solid var(--line); border-radius: 9px; overflow: hidden; background: none; cursor: pointer; }
+.pk-lists button:hover { border-color: var(--line2); }
+.pk-lists button.on { border-color: var(--ac); }
+.pk-lists .scene { box-sizing: border-box; padding: 4px; }
+.pk-target { position: relative; }
+.tg-demo { display: flex; align-items: center; gap: 26px; }
+.tg-demo .tg-eye { flex: none; }
+.tg-pointer { position: absolute; right: 24%; bottom: 20%; }
 .pk-rule { display: flex; align-items: center; gap: 9px; }
 .pk-rule > span { color: var(--muted); }
 .pk-rule .pk-line { margin-left: auto; }

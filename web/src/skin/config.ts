@@ -1,4 +1,5 @@
 import tinycolor from "tinycolor2";
+import { EYES, LISTS, POINTERS } from "../features/target/looks";
 
 export const STYLES = [
   "hex", "slant", "bracket", "float", "cut", "orbit", "rail", "outline", "glass",
@@ -112,6 +113,8 @@ export interface ThemeConfig {
   live: Record<EffectId, boolean>;
   rules: { when: (typeof WHENS)[number]; style: StyleId; accent: string }[];
   layout: Partial<Record<ProfileId, Partial<Record<PlaceId, Place>>>>;
+  /** ox_target, when ours is on the server. With `follow` it takes colours, font, corners and skew from this theme. */
+  target: { list: number; eye: number; pointer: number; keys: boolean; follow: boolean };
 }
 
 const c = (k: Corner["k"], s: number): Corner => ({ k, s });
@@ -132,23 +135,27 @@ interface StyleInfo {
   skill: number;
   radial: number;
   alert: number;
+  list: number;
+  eye: number;
+  pointer: number;
 }
 
 const info = (name: string, note: string, accent: string, font: FontId, corners: Corners, o: number[]): StyleInfo => ({
   name, note, accent: PRESETS[accent], font, corners,
   notify: o[0], prompt: o[1], progress: o[2], circle: o[3], skill: o[4], radial: o[5], alert: o[6],
+  list: o[7], eye: o[8], pointer: o[9],
 });
 
 export const STYLE_INFO: Record<StyleId, StyleInfo> = {
-  hex: info("Hex", "Soft glow, hexagon icons", "Ice", "geist", round(10), [2, 2, 1, 10, 3, 1, 2]),
-  slant: info("Slant", "Slanted slabs, no panel", "Lime", "barlow", square, [3, 7, 4, 10, 2, 6, 1]),
-  bracket: info("Bracket", "Corner marks and ticks", "Emerald", "space", square, [9, 8, 7, 10, 4, 4, 2]),
-  float: info("Float", "Loose rows that slide out", "Rose", "outfit", round(20), [4, 4, 11, 9, 2, 5, 1]),
-  cut: info("Cut", "Cut corners, solid blocks", "Amber", "chakra", cutCorners(16), [7, 3, 3, 10, 9, 3, 2]),
-  orbit: info("Orbit", "Rings show the value", "Violet", "outfit", round(22), [12, 5, 9, 9, 1, 4, 1]),
-  rail: info("Rail", "Icons on their own strip", "Rose", "sora", round(12), [10, 12, 1, 9, 2, 5, 1]),
-  outline: info("Outline", "Thin lines only", "Lime", "jetbrains", round(4), [16, 16, 10, 10, 3, 1, 2]),
-  glass: info("Glass", "Light edge and switches", "Violet", "nunito", round(16), [14, 6, 11, 9, 1, 2, 2]),
+  hex: info("Hex", "Soft glow, hexagon icons", "Ice", "geist", round(10), [2, 2, 1, 10, 3, 1, 2, 1, 3, 3]),
+  slant: info("Slant", "Slanted slabs, no panel", "Lime", "barlow", square, [3, 7, 4, 10, 2, 6, 1, 2, 8, 2]),
+  bracket: info("Bracket", "Corner marks and ticks", "Emerald", "space", square, [9, 8, 7, 10, 4, 4, 2, 3, 4, 2]),
+  float: info("Float", "Loose rows that slide out", "Rose", "outfit", round(20), [4, 4, 11, 9, 2, 5, 1, 4, 2, 1]),
+  cut: info("Cut", "Cut corners, solid blocks", "Amber", "chakra", cutCorners(16), [7, 3, 3, 10, 9, 3, 2, 5, 7, 3]),
+  orbit: info("Orbit", "Rings show the value", "Violet", "outfit", round(22), [12, 5, 9, 9, 1, 4, 1, 6, 9, 4]),
+  rail: info("Rail", "Icons on their own strip", "Rose", "sora", round(12), [10, 12, 1, 9, 2, 5, 1, 7, 6, 1]),
+  outline: info("Outline", "Thin lines only", "Lime", "jetbrains", round(4), [16, 16, 10, 10, 3, 1, 2, 8, 12, 2]),
+  glass: info("Glass", "Light edge and switches", "Violet", "nunito", round(16), [14, 6, 11, 9, 1, 2, 2, 9, 1, 1]),
 };
 
 /** Puts a style's own look on top of a theme. Layout, sounds, effects and text size stay as they were. */
@@ -162,6 +169,7 @@ export const applyStyle = (cfg: ThemeConfig, id: StyleId, accent?: string): Them
     colors: { ...cfg.colors, accent: accent || s.accent },
     text: { ...cfg.text, font: s.font },
     shape: { ...cfg.shape, corners: null },
+    target: { ...cfg.target, list: s.list, eye: s.eye, pointer: s.pointer },
   };
 };
 
@@ -182,6 +190,7 @@ export const DEFAULT: ThemeConfig = applyStyle(
     live: off,
     rules: [],
     layout: {},
+    target: { list: 1, eye: 3, pointer: 3, keys: true, follow: true },
   },
   "hex",
 );
@@ -206,7 +215,8 @@ export const clean = (input: unknown): ThemeConfig => {
   const i = obj(input);
   const style = pick(i.style, STYLES, "hex");
   const d = applyStyle(DEFAULT, style);
-  const [p, co, t, s, m, so, l] = [i.parts, i.colors, i.text, i.shape, i.motion, i.sound, i.live].map(obj);
+  const [p, co, t, s, m, so, l, tg] = [i.parts, i.colors, i.text, i.shape, i.motion, i.sound, i.live, i.target].map(obj);
+  const of = (v: unknown, list: object, dflt: number) => (typeof v === "number" && Object.hasOwn(list, v) ? v : dflt);
   const parts = { ...d.parts };
   for (const k of MENU_PARTS) parts[k] = pick(p[k], STYLES, d.parts[k]);
   for (const k of Object.keys(OPTIONS) as OptionPart[])
@@ -272,6 +282,13 @@ export const clean = (input: unknown): ThemeConfig => {
       return { when: pick(obj(r).when, WHENS, "car"), style: rs, accent: hex(obj(r).accent, STYLE_INFO[rs].accent) };
     }),
     layout,
+    target: {
+      list: of(tg.list, LISTS, d.target.list),
+      eye: of(tg.eye, EYES, d.target.eye),
+      pointer: of(tg.pointer, POINTERS, d.target.pointer),
+      keys: bool(tg.keys, true),
+      follow: bool(tg.follow, true),
+    },
   };
 };
 
@@ -343,6 +360,8 @@ const walk = (theme: ThemeConfig | null, bits: (value: number, size: number) => 
         number(20, 1, 7)(place, "opacity");
       }
   });
+  // New parts go at the end: older codes stop before them, and nothing reads as "unchanged".
+  section("target", { list: number(0, 1, 6), eye: number(0, 1, 6), pointer: number(0, 1, 5), keys: flag, follow: flag });
   return t;
 };
 
@@ -411,6 +430,9 @@ export const withLocks = (player: ThemeConfig, server: ServerTheme, groups: stri
   if (!styleLocked) for (const k of MENU_PARTS) if (!server.styles.includes(out.parts[k])) out.parts[k] = own.parts[k];
   if (locks.skill) out.parts.skill = own.parts.skill;
   if (styleLocked) out.text = { ...player.text, font: own.text.font };
+  // A list that does not follow the theme brings its own colour and font, so the locks decide that too.
+  if (styleLocked) out.target = { ...own.target, keys: player.target.keys };
+  else if (locks.colors) out.target = { ...player.target, follow: own.target.follow };
   if (locks.colors) out.colors = { ...out.colors, accent: own.colors.accent, panel: own.colors.panel };
   if (locks.messages) {
     const { ok, warn, bad } = own.colors;

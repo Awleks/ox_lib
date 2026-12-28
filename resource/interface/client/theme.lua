@@ -91,7 +91,28 @@ RegisterNUICallback('closeTheme', function(_, cb)
     lib.resetNuiFocus()
 end)
 
-RegisterCommand('theme', function()
+---@type table?
+local targetTheme
+
+---What ox_target needs to look like the menus: list, eye, pointer, keys, accent and the CSS values.
+---Nil until the page has loaded. The event `ox_lib:themeChanged` sends the same table after every change.
+---@return table?
+function lib.getTheme()
+    return targetTheme
+end
+
+RegisterNUICallback('themeTarget', function(data, cb)
+    cb(1)
+    targetTheme = data
+    TriggerEvent('ox_lib:themeChanged', data)
+end)
+
+---The normal ox_target has no looks to pick, so its page stays away.
+local function hasTarget()
+    return GetResourceState('ox_target') == 'started' and GetResourceMetadata('ox_target', 'ox_target_theme', 0) == 'yes'
+end
+
+RegisterCommand('theme', function(_, args)
     if isOpen then return end
 
     -- Only shows the page. The server checks again before it saves anything.
@@ -101,8 +122,8 @@ RegisterCommand('theme', function()
 
     isOpen = true
     lib.setNuiFocus(false)
-    SendNUIMessage({ action = 'loadTheme', data = { admin = admin and true or false } })
-    SendNUIMessage({ action = 'openTheme', data = true })
+    SendNUIMessage({ action = 'loadTheme', data = { admin = admin and true or false, target = hasTarget() } })
+    SendNUIMessage({ action = 'openTheme', data = args[1] == 'target' and hasTarget() and 'target' or true })
 end)
 
 -- shortcut: live effects read GTA V natives, so RedM only gets the still themes.
